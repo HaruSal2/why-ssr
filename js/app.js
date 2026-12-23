@@ -1,8 +1,8 @@
 // 화면. 뽑기·만들기·도감과 창. 서버 일은 api.js, 그림 일은 card.js 에 맡깁니다.
-import {api, live, MSG} from './api.js';
-import {CONTACT} from './config.js';
-import {CARDS} from './samples.js';
-import {COL, G, strokes, put, mk, el, shot} from './card.js';
+import {api, live, MSG} from './api.js?v=2c2be438';
+import {CONTACT} from './config.js?v=2c2be438';
+import {CARDS} from './samples.js?v=2c2be438';
+import {COL, G, strokes, put, mk, el, shot} from './card.js?v=2c2be438';
 
 const $ = i => document.getElementById(i), all = (q, r = document) => [...r.querySelectorAll(q)];
 const pick = a => a[Math.random() * a.length | 0];

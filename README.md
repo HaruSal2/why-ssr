@@ -33,4 +33,6 @@ test/             진짜 Postgres 로 서버 규칙 시험
 - **그림 주제**: `js/app.js` 의 `TOPIC`
 - **글자 수**: `index.html` 의 `maxlength` 와 SQL 의 `clean(…, 길이)` 를 함께
 
+고친 뒤 올리기 전에 `npm run stamp` 를 한 번 돌립니다. 파일 주소에 새 버전이 붙어서 손님 브라우저가 옛 파일을 섞어 쓰지 않습니다.
+
 `npm i` 뒤에 `npm test` 로 서버 규칙을, `npm run dev` 로 시험용 DB가 붙은 사이트를 볼 수 있습니다.

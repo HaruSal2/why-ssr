@@ -1,1 +1,1 @@
-{"name":"why-ssr","private":true,"type":"module","scripts":{"seed":"node tools/seed.mjs","test":"node test/server.test.mjs","dev":"node test/dev-server.mjs"},"devDependencies":{"@electric-sql/pglite":"^0.3.0"}}
+{"name":"why-ssr","private":true,"type":"module","scripts":{"seed":"node tools/seed.mjs","test":"node test/server.test.mjs","dev":"node test/dev-server.mjs","stamp":"node tools/stamp.mjs"},"devDependencies":{"@electric-sql/pglite":"^0.3.0"}}
