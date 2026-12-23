@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>관리: 이게 왜 SSR</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>.ad{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:24px 16px;margin-top:20px}.ad article{display:grid;gap:8px;align-content:start}.ad button{min-height:44px;font-size:15px;padding:8px 12px 10px}.ad small{font-size:14px}[aria-pressed=true]{background:var(--ink);color:var(--bg)}</style>
+<script type="module" src="js/admin.js"></script>
+</head>
+<body><main class="band"><div class="in">
+<h2>카드 관리</h2>
+<form id="login" class="row" style="margin-top:16px;align-items:end"><label style="margin:0">관리자 열쇠<input id="key" type="password" autocomplete="current-password"></label><button>들어가기</button></form>
+<div id="room" hidden>
+ <p id="sum" style="margin:12px 0"></p>
+ <div class="row" id="tabs"><button data-w="reported">신고된 카드</button><button data-w="new">최근 카드</button><button data-w="hidden">숨긴 카드</button><button id="open"></button></div>
+ <form id="word" class="row" style="margin-top:16px;align-items:end"><label style="margin:0">막을 말 추가<input id="w" maxlength="20"></label><button>막기</button></form>
+ <div class="ad" id="list"></div><button id="more" style="margin-top:20px">더 보기</button>
+</div>
+<div id="toast" role="status" hidden></div>
+</div></main></body></html>
