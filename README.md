@@ -21,7 +21,7 @@ test/             진짜 Postgres 로 서버 규칙 시험
 
 1. Supabase 프로젝트를 만들고 SQL 편집기에서 `sql/01_server.sql`, `sql/02_samples.sql` 을 차례로 실행합니다.
 2. 관리자 열쇠를 정합니다. 12자 이상, 다른 곳에 안 쓰는 긴 값으로. 저장소에는 적지 않습니다.
-   `update ssr.config set admin = sha256(convert_to('여기에 열쇠', 'UTF8'));`
+   `update ssr.config set admin = sha256(convert_to('여기에 열쇠', 'UTF8')) where one;`
 3. `js/config.js` 에 프로젝트 주소와 **공개 키**(`sb_publishable_…`)를 적습니다. `sb_secret_…`, `service_role` 키는 넣지 않습니다.
 
 ## 자주 고칠 일
