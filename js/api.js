@@ -1,7 +1,7 @@
 // 서버 창구. 화면(app.js)은 여기 있는 함수만 부릅니다.
 // config.js 가 비어 있으면 서버 없이 혼자 도는 demo.js 를 씁니다.
-import {SUPABASE_URL as URL_, SUPABASE_KEY as KEY} from './config.js?v=2c2be438';
-import {demo} from './demo.js?v=2c2be438';
+import {SUPABASE_URL as URL_, SUPABASE_KEY as KEY} from './config.js?v=f9483f27';
+import {demo} from './demo.js?v=f9483f27';
 
 export const MSG = {
  closed:'지금은 잠깐 문을 닫았어요. 조금 뒤에 다시 와 주세요.', banned:'이용이 막힌 브라우저예요.', too_fast:'너무 빨라요. 1분만 쉬었다가 다시 해 주세요.',
@@ -15,7 +15,7 @@ export async function rpc(fn, args){
  try { r = await fetch(`${URL_}/rest/v1/rpc/ssr_${fn}`, {method:'POST', headers:{apikey:KEY, 'content-type':'application/json'}, body:JSON.stringify(args), signal:AbortSignal.timeout(15000)}); body = await r.text(); }
  catch { throw new ApiError('net'); }
  let j = null; try { j = body ? JSON.parse(body) : null; } catch { throw new ApiError('net'); }
- if (!r.ok) throw new ApiError(j?.message);
+ if (!r.ok) { if (!MSG[j?.message]) console.error('서버 오류', r.status, j); throw new ApiError(j?.message); }
  return j;
 }
 

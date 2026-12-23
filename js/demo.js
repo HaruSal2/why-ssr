@@ -1,5 +1,5 @@
 // 서버가 연결되지 않았을 때 혼자 돌아가는 가짜 서버. api.js 와 같은 함수를 가집니다.
-import {CARDS, WAIT, HALF} from './samples.js?v=2c2be438';
+import {CARDS, WAIT, HALF} from './samples.js?v=f9483f27';
 const KEY = 'why-ssr-demo', ODDS = [['N',40],['R',30],['SR',20],['SSR',10]];
 const pick = a => a[Math.random() * a.length | 0];
 const roll = () => { let r = Math.random() * 100; for (const [g, n] of ODDS) if ((r -= n) < 0) return g; return 'N'; };

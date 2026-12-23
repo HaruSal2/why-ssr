@@ -171,7 +171,8 @@ begin
     update config set stat_at = now(),
       done = (select count(*) from cards where stage = 3 and not hidden),
       w1 = (select count(*) from cards where stage = 1 and not hidden),
-      w2 = (select count(*) from cards where stage = 2 and not hidden);
+      w2 = (select count(*) from cards where stage = 2 and not hidden)
+      where one; -- Supabase 는 where 없는 update 를 거절함
   end if;
   select * into c from config;
   return jsonb_build_object('t', p.tickets, 'done', c.done, 'w1', c.w1, 'w2', c.w2);
@@ -314,7 +315,7 @@ begin
   update cards set hidden = true where not hidden and (u1 = u or u2 = u or u3 = u); get diagnostics k = row_count; return k;
 end $$;
 create or replace function public.ssr_admin_open(p_key text, p_open boolean) returns void language plpgsql security definer set search_path = ssr, pg_temp as $$
-begin perform admin(p_key); update config set open = p_open; end $$;
+begin perform admin(p_key); update config set open = p_open where one; end $$;
 create or replace function public.ssr_admin_word(p_key text, p_word text) returns void language plpgsql security definer set search_path = ssr, pg_temp as $$
 declare q text := lower(regexp_replace(p_word, '[\s\.\,\-_~!\*\^0-9''"/|]', '', 'g'));
 begin perform admin(p_key); if length(q) < 2 then perform fail('empty'); end if; insert into banned_words values (q) on conflict do nothing; end $$;
