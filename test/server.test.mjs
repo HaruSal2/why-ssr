@@ -3,7 +3,7 @@ const {db, call} = await makeDb(); let n = 0; const ok = (t, f) => f().then(() =
 const sql = (q, a) => db.query(q, a).then(r => r.rows), P = () => { const p_token = randomUUID(), ip = '10.0.' + (Math.random() * 250 | 0) + '.' + (Math.random() * 250 | 0); return (f, a = {}) => call(f, {p_token, ...a}, ip); };
 const S = [[0, 24, 10, 10, 200, 200, 400, 30]], [a, b, c, d] = [P(), P(), P(), P()];
 await ok('where 없는 update·delete 가 없음 (Supabase safeupdate 가 거절)', async () => { const src = (await import('node:fs')).readFileSync(new URL('../sql/01_server.sql', import.meta.url), 'utf8').replace(/--.*$/gm, '');
- for (const q of src.split(';')) { const m = q.match(/\b(?:do )?update (?!set)[\w. ]+? set [\s\S]*|\bdelete from [\s\S]*/i); if (m && !/on conflict/i.test(q)) assert.match(m[0], /\bwhere\b(?![\s\S]*\)\s*$)/i, m[0]); } });
+ for (let q of src.split(';')) { let b; do { b = q; q = q.replace(/\([^()]*\)/g, ''); } while (b != q); const m = q.match(/\bupdate (?!set\b)[\w.]+ set [\s\S]*|\bdelete from [\s\S]*/i); if (m) assert.match(m[0], /\bwhere\b/i, m[0]); } });
 await ok('견본은 한 번만 들어감', async () => assert.equal((await sql('select count(*)::int n from ssr.cards'))[0].n, 24));
 await ok('처음 들어오면 뽑기권 10장, 다시 들어와도 그대로', async () => { for (const p of [a, b, c, d]) assert.equal((await p('join')).t, 10); assert.equal((await a('join')).t, 10); });
 await sql('update ssr.cards set hidden=true where stage<3'); let id;
