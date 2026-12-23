@@ -5,25 +5,24 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>이게 왜 SSR</title>
 <meta name="description" content="모르는 사람 셋이 60초씩 대충 만든 카드, 뽑아 가세요. 첫 10연차 무료.">
-<meta name="theme-color" content="#2b1f7a">
+<meta name="theme-color" content="#17294d">
 <meta property="og:type" content="website">
 <meta property="og:title" content="이게 왜 SSR">
 <meta property="og:description" content="모르는 사람 셋이 60초씩 대충 만든 카드, 뽑아 가세요. 첫 10연차 무료.">
 <meta property="og:url" content="https://harusal2.github.io/why-ssr/">
-<meta property="og:image" content="https://harusal2.github.io/why-ssr/img/og.png">
+<meta property="og:image" content="https://harusal2.github.io/why-ssr/img/og.png?v=2">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gaegu:wght@700&family=IBM+Plex+Sans+KR:wght@400;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=f9483f27">
-<script type="module" src="js/app.js?v=f9483f27"></script>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css?v=9e8d6277">
+<script type="module" src="js/app.js?v=9e8d6277"></script>
 </head>
 <body>
 
 <p id="down" role="alert" hidden><span></span><button>다시 연결</button></p>
 <header><div class="in">
-  <nav aria-label="메뉴">
+  <span class="logo">이게 왜 SSR</span><nav aria-label="메뉴">
     <button data-v="pull">뽑기</button><button data-v="work">만들기</button><button data-v="dex">도감</button>
   </nav>
   <span id="tk" role="status"></span>
@@ -32,14 +31,7 @@
 <main>
 <!-- 뽑기 -->
 <section id="pull">
-<div class="band hero"><div class="in">
-  <div>
-    <h1>이게 왜<br>SSR</h1>
-    <p>모르는 사람 셋이 60초씩 대충 만든 카드, 뽑아 가세요.</p>
-    <div class="row"><button class="go" id="one"></button><button class="go" id="ten"></button></div>
-  </div>
-  <div class="fan" id="fan"><canvas class="card" width="560" height="848"></canvas><canvas class="card" width="560" height="848"></canvas><canvas class="card" width="560" height="848"></canvas></div>
-</div></div>
+<div class="band hero"><div class="in"><div class="stage"><div class="say"><h1>이게 왜<br>SSR</h1><p>그림, 이름, 스킬을 모르는 사람 셋이 나눠 만든 카드예요. 등급은 기계가 정했어요.</p></div><div class="fan" id="fan"><canvas class="card" width="560" height="848"></canvas><canvas class="card" width="560" height="848"></canvas><canvas class="card" width="560" height="848"></canvas></div></div><div class="buy"><dl class="odds"><div><dt>SSR</dt><dd>10%</dd></div><div><dt>SR</dt><dd>20%</dd></div><div><dt>R</dt><dd>30%</dd></div><div><dt>N</dt><dd>40%</dd></div></dl><div class="row"><button class="go" id="one"></button><button class="go" id="ten"></button></div></div></div></div>
 <div class="band how"><div class="in">
   <h2>셋이서 한 장을 만들어요</h2>
   <div class="steps" id="steps">
@@ -120,7 +112,7 @@
   <p>그림과 글은 카드가 되어 모르는 사람에게 보이고, 뽑은 사람이 이미지로 저장하거나 공유할 수 있어요.</p>
   <h3>저장하는 것</h3>
   <ul><li>만든 그림과 글, 적은 닉네임, 뽑은 기록</li><li>이 브라우저를 알아보는 무작위 번호. 서버에는 되돌릴 수 없게 바꾼 값만 둬요.</li><li>도배와 중복 신고를 막으려고 접속 주소를 날마다 다른 값으로 바꿔서 써요. 원래 주소는 우리 표에 남기지 않아요.</li></ul>
-  <p>이름, 이메일, 전화번호는 받지 않아요. 데이터는 Supabase, 사이트는 GitHub Pages에 있고 글꼴은 Google Fonts에서 불러와요. 이 회사들은 접속 기록을 따로 남길 수 있어요.</p>
+  <p>이름, 이메일, 전화번호는 받지 않아요. 데이터는 Supabase, 사이트는 GitHub Pages에 있고 글꼴은 jsDelivr에서 불러와요. 이 회사들은 접속 기록을 따로 남길 수 있어요.</p>
   <p id="contact" hidden></p>
   <button data-close>닫기</button>
 </div></dialog>

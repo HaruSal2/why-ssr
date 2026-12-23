@@ -1,6 +1,6 @@
 // 관리 화면: 신고된 카드 보기, 숨기기·되살리기, 사람 막기, 문 닫기
-import {rpc, live} from './api.js?v=f9483f27';
-import {mk, el} from './card.js?v=f9483f27';
+import {rpc, live} from './api.js?v=9e8d6277';
+import {mk, el} from './card.js?v=9e8d6277';
 const $ = i => document.getElementById(i); let key = '', what = 'reported', from = 0, isOpen = true, tt; try { key = sessionStorage.getItem('why-ssr-admin') || ''; } catch {}
 const toast = m => { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, 3000); };
 const call = (f, a) => rpc('admin_' + f, {p_key:key, ...a}), safe = f => async e => { e?.preventDefault?.(); try { await f(e); } catch (x) { toast(x.message); } };
